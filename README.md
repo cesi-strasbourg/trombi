@@ -14,7 +14,7 @@ Tout se passe dans le navigateur : aucune photo n'est envoyée sur un serveur, e
 
 ## Fonctionnalités
 
-- Grille A4 portrait de 4 × 4 portraits, autant de pages que nécessaire.
+- Grille A4 portrait avec 3, 4, 5 ou 6 photos par ligne (9, 16, 25 ou 36 portraits par page, 16 par défaut), autant de pages que nécessaire.
 - Recadrage automatique à hauteur d'épaules, visage centré (réglable de « Serré » à « Large »).
 - Lecture automatique du prénom et du NOM sur le chevalet (OCR), avec relecture d'une zone entourée à la main si besoin.
 - Liste d'apprenants facultative pour corriger l'orthographe des lectures approximatives.
