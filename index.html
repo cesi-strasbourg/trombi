@@ -1654,8 +1654,8 @@ window.__DEFAULT_LOGO = { data: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
     var hues = [172, 24, 205, 340, 95, 265, 45, 150];
     items = names.map(function (n, i) {
       var c = document.createElement('canvas'); c.width = IMG_W; c.height = IMG_H; var g = c.getContext('2d');
-      g.fillStyle = 'hsl(' + hues[i] + ',32%,82%)'; g.fillRect(0, 0, IMG_W, IMG_H);
-      g.fillStyle = 'hsl(' + hues[i] + ',30%,62%)';
+      g.fillStyle = '#ececea'; g.fillRect(0, 0, IMG_W, IMG_H);
+      g.fillStyle = '#c9c9c6';
       g.beginPath(); g.arc(IMG_W / 2, IMG_H * 0.4, 88, 0, 7); g.fill();
       g.beginPath(); g.ellipse(IMG_W / 2, IMG_H * 0.95, 168, 210, 0, 0, 7); g.fill();
       return { id: ++uid, file: n[0].toLowerCase() + '-' + n[1].toLowerCase() + '.jpg', prenom: n[0], nom: n[1], data: c.toDataURL('image/jpeg', 0.8), sample: true };
