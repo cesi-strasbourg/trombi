@@ -172,6 +172,8 @@ button { font-family: inherit; }
 .sec:first-child { border-top: 0; }
 .sec h2 { font: 700 .7rem var(--cs-font); letter-spacing: .14em; text-transform: uppercase; color: var(--cs-grey); margin: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair.three { grid-template-columns: .9fr 1.15fr 1fr; gap: 8px; }
+.pair.three .cs-input { padding-left: 8px; padding-right: 4px; }
 
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .field > label, .lbl { font-weight: 700; font-size: .85rem; }
@@ -325,17 +327,21 @@ details.help .note { margin: 10px 0 0; }
             <button type="button" class="cs-btn sm l" id="logoclear" hidden>Retirer</button>
           </div>
         </div>
-        <div class="pair">
+        <div class="pair three">
           <div class="field">
-            <label for="logopos">Position du logo</label>
-            <select class="cs-input" id="logopos"><option value="left">En haut à gauche</option><option value="right">En haut à droite</option></select>
+            <label for="logopos">Logo</label>
+            <select class="cs-input" id="logopos" title="Position du logo"><option value="left">Gauche</option><option value="right">Droite</option></select>
           </div>
           <div class="field">
-            <label for="tri">Ordre des photos</label>
-            <select class="cs-input" id="tri">
-              <option value="nom">Nom de famille</option>
+            <label for="cols">Par ligne</label>
+            <select class="cs-input" id="cols" title="Nombre de photos par ligne"><option value="3">3 photos</option><option value="4" selected>4 photos</option><option value="5">5 photos</option><option value="6">6 photos</option></select>
+          </div>
+          <div class="field">
+            <label for="tri">Tri</label>
+            <select class="cs-input" id="tri" title="Ordre des photos">
+              <option value="nom">Nom</option>
               <option value="prenom">Prénom</option>
-              <option value="fichier">Nom du fichier</option>
+              <option value="fichier">Fichier</option>
             </select>
           </div>
         </div>
@@ -1736,7 +1742,7 @@ window.__DEFAULT_LOGO = { data: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
       var box = document.createElement('div'); box.className = 'sheetbox';
       var sheet = document.createElement('div'); sheet.className = 'sheet';
       sheet.style.setProperty('--pw', L.pw.toFixed(3)); sheet.style.setProperty('--ph', L.ph.toFixed(3));
-      var page = document.createElement('div'); page.className = 'page';
+      var page = document.createElement('div'); page.className = 'page'; page.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)'; page.style.gridTemplateRows = 'repeat(' + ROWS + ', 1fr)';
       page.style.paddingTop = 'calc(' + L.top + ' * var(--u))';
       if (title) {
         var t = document.createElement('div'); t.className = 'ptitle'; t.textContent = title;
@@ -1953,6 +1959,7 @@ window.__DEFAULT_LOGO = { data: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
   el.auto.addEventListener('change', recropAll);
   el.zoom.addEventListener('input', recropAll);
   el.tri.addEventListener('change', render);
+  document.getElementById('cols').addEventListener('change', function () { var n = parseInt(this.value, 10) || 4; COLS = ROWS = n; PER = n * n; render(); });
 
   ['dragenter', 'dragover'].forEach(function (ev) { el.drop.addEventListener(ev, function (e) { e.preventDefault(); el.drop.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { el.drop.addEventListener(ev, function (e) { e.preventDefault(); el.drop.classList.remove('over'); }); });
